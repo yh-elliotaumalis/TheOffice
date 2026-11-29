@@ -21,7 +21,12 @@ namespace TheOffice.Web.Data
                     new Employee { FullName = "Erik Bergström", SocialNumber = "19821103-8765", Title = "Project Manager", Email = "erik.bergstrom@theoffice.com", Number = "+46 73-987 65 43", Address = "45 King Street, Gothenburg", EmploymentDate = new DateTime(2019, 9, 1), Salary = 54000m, BankAccount = "5001-12 345 67" },
                     new Employee { FullName = "Sara Nyström", SocialNumber = "19950622-1122", Title = "UX/UI Designer", Email = "sara.nystrom@theoffice.com", Number = "+46 76-555 44 33", Address = "8 Linné Street, Gothenburg", EmploymentDate = new DateTime(2023, 1, 10), Salary = 42000m, BankAccount = "6123-456 789 012" },
                     new Employee { FullName = "Johan Ek", SocialNumber = "19790218-9988", Title = "Finance Manager", Email = "johan.ek@theoffice.com", Number = "+46 70-222 33 44", Address = "21 The Avenue, Gothenburg", EmploymentDate = new DateTime(2018, 5, 20), Salary = 51500m, BankAccount = "9020-11 223 34" },
-                    new Employee { FullName = "Maja Holm", SocialNumber = "19990930-5544", Title = "HR Specialist", Email = "maja.holm@theoffice.com", Number = "+46 72-888 77 66", Address = "33 Vasa Street, Gothenburg", EmploymentDate = new DateTime(2024, 8, 12), Salary = 39000m, BankAccount = "3300-9909305544" }
+                    new Employee { FullName = "Maja Holm", SocialNumber = "19990930-5544", Title = "HR Specialist", Email = "maja.holm@theoffice.com", Number = "+46 72-888 77 66", Address = "33 Vasa Street, Gothenburg", EmploymentDate = new DateTime(2024, 8, 12), Salary = 39000m, BankAccount = "3300-9909305544" },
+                    new Employee { FullName = "Oskar Sjöberg", SocialNumber = "19910314-6677", Title = "Backend Developer", Email = "oskar.sjoberg@theoffice.com", Number = "+46 70-444 55 66", Address = "17 Haga Nygata, Gothenburg", EmploymentDate = new DateTime(2022, 4, 1), Salary = 47000m, BankAccount = "8105-9, 987 654 321-0" },
+                    new Employee { FullName = "Lina Pettersson", SocialNumber = "19860825-3344", Title = "Account Manager", Email = "lina.pettersson@theoffice.com", Number = "+46 73-111 22 33", Address = "54 Korsvägen, Gothenburg", EmploymentDate = new DateTime(2020, 11, 15), Salary = 45500m, BankAccount = "5002-45 678 90" },
+                    new Employee { FullName = "Viktor Dahl", SocialNumber = "19941207-7788", Title = "Frontend Developer", Email = "viktor.dahl@theoffice.com", Number = "+46 76-999 88 77", Address = "9 Majorna Street, Gothenburg", EmploymentDate = new DateTime(2023, 6, 5), Salary = 44000m, BankAccount = "6124-789 012 345" },
+                    new Employee { FullName = "Emma Lundin", SocialNumber = "19900519-2233", Title = "QA Engineer", Email = "emma.lundin@theoffice.com", Number = "+46 70-666 77 88", Address = "28 Lindholmen Allé, Gothenburg", EmploymentDate = new DateTime(2021, 10, 18), Salary = 43500m, BankAccount = "9021-33 445 56" },
+                    new Employee { FullName = "Ali Hassan", SocialNumber = "19850129-4455", Title = "DevOps Engineer", Email = "ali.hassan@theoffice.com", Number = "+46 72-333 44 55", Address = "14 Johanneberg Street, Gothenburg", EmploymentDate = new DateTime(2022, 2, 14), Salary = 52000m, BankAccount = "3300-8501294455" }
                 };
 
                 await context.Employees.AddRangeAsync(employees);
@@ -36,7 +41,12 @@ namespace TheOffice.Web.Data
                     new Customer { Name = "West Coast Construction & Real Estate", Email = "info@westcoastbuild.com", PhoneNumber = "+46 31-98 76 54", Address = "14 Export Street, Hisings Backa", Notes = "Always billed upon completion of each project milestone." },
                     new Customer { Name = "Sunflower Café Ltd", Email = "hello@sunflowercafe.com", PhoneNumber = "+46 70-444 55 66", Address = "18 Haga New Street, Gothenburg", Notes = "Needs a new website and table booking system by spring." },
                     new Customer { Name = "Gothenburg Logistics Partner", Email = "finance@gbglogistics.com", PhoneNumber = "+46 31-55 66 77", Address = "22 Arendal Road, Gothenburg", Notes = "Point of contact is Anders; prefers email communication." },
-                    new Customer { Name = "Studio Green Design", Email = "hello@studiogreen.com", PhoneNumber = "+46 73-111 22 33", Address = "10 Magazine Street, Gothenburg", Notes = "Partner agency for branding and graphic design." }
+                    new Customer { Name = "Studio Green Design", Email = "hello@studiogreen.com", PhoneNumber = "+46 73-111 22 33", Address = "10 Magazine Street, Gothenburg", Notes = "Partner agency for branding and graphic design." },
+                    new Customer { Name = "Scandinavian Maritime Solutions", Email = "admin@scanmaritime.com", PhoneNumber = "+46 31-44 55 88", Address = "3 Amerikaskjulet, Gothenburg", Notes = "Requires quarterly fleet tracking system updates and 30-day payment terms." },
+                    new Customer { Name = "Vasa Dental Clinic", Email = "reception@vasadental.se", PhoneNumber = "+46 31-77 88 99", Address = "25 Vasagatan, Gothenburg", Notes = "Booked recurring conference room sessions for staff training." },
+                    new Customer { Name = "Avenyn Law Group", Email = "billing@avenynlaw.se", PhoneNumber = "+46 31-23 45 67", Address = "16 Kungsportsavenyen, Gothenburg", Notes = "High-security compliance requirements; direct invoicing to accounting." },
+                    new Customer { Name = "Mölndal BioTech Innovations", Email = "projects@molndalbiotech.com", PhoneNumber = "+46 70-888 99 00", Address = "8 GoCo Health Innovation City, Mölndal", Notes = "Expanding internal portal with custom time-reporting modules." },
+                    new Customer { Name = "Harbor City Retail Group", Email = "support@harborretail.se", PhoneNumber = "+46 31-66 77 88", Address = "40 Nordstadstorget, Gothenburg", Notes = "Point of contact is Sofia; interested in migrating legacy spreadsheets." }
                 };
 
                 await context.Customers.AddRangeAsync(customers);
@@ -51,7 +61,12 @@ namespace TheOffice.Web.Data
                     new Project { Name = "New Project Management Portal", IsCompleted = true, CustomerId = 2 },
                     new Project { Name = "Website & Table Booking System", IsCompleted = false, CustomerId = 3 },
                     new Project { Name = "Automated Inventory Sync", IsCompleted = false, CustomerId = 4 },
-                    new Project { Name = "Brand Identity & Design System", IsCompleted = true, CustomerId = 5 }
+                    new Project { Name = "Brand Identity & Design System", IsCompleted = true, CustomerId = 5 },
+                    new Project { Name = "Fleet Telemetry & Route Dashboard", IsCompleted = false, CustomerId = 6 },
+                    new Project { Name = "Patient Booking & Reminder Integration", IsCompleted = true, CustomerId = 7 },
+                    new Project { Name = "Encrypted Document Vault", IsCompleted = false, CustomerId = 8 },
+                    new Project { Name = "Custom Time-Reporting & Lab Portal", IsCompleted = false, CustomerId = 9 },
+                    new Project { Name = "ERP & Legacy Data Migration", IsCompleted = true, CustomerId = 10 }
                 };
 
                 await context.Projects.AddRangeAsync(projects);
@@ -66,7 +81,12 @@ namespace TheOffice.Web.Data
                     new WorkSchedule { StartDate = new DateTime(2026, 11, 23, 9, 0, 0), EndDate = new DateTime(2026, 11, 23, 18, 0, 0), EmployeeId = 2 },
                     new WorkSchedule { StartDate = new DateTime(2026, 11, 24, 8, 30, 0), EndDate = new DateTime(2026, 11, 24, 17, 30, 0), EmployeeId = 3 },
                     new WorkSchedule { StartDate = new DateTime(2026, 11, 24, 7, 30, 0), EndDate = new DateTime(2026, 11, 24, 16, 30, 0), EmployeeId = 4 },
-                    new WorkSchedule { StartDate = new DateTime(2026, 11, 25, 8, 0, 0), EndDate = new DateTime(2026, 11, 25, 16, 0, 0), EmployeeId = 5 }
+                    new WorkSchedule { StartDate = new DateTime(2026, 11, 25, 8, 0, 0), EndDate = new DateTime(2026, 11, 25, 16, 0, 0), EmployeeId = 5 },
+                    new WorkSchedule { StartDate = new DateTime(2026, 11, 25, 9, 0, 0), EndDate = new DateTime(2026, 11, 25, 17, 30, 0), EmployeeId = 6 },
+                    new WorkSchedule { StartDate = new DateTime(2026, 11, 26, 8, 0, 0), EndDate = new DateTime(2026, 11, 26, 17, 0, 0), EmployeeId = 7 },
+                    new WorkSchedule { StartDate = new DateTime(2026, 11, 26, 8, 30, 0), EndDate = new DateTime(2026, 11, 26, 17, 0, 0), EmployeeId = 8 },
+                    new WorkSchedule { StartDate = new DateTime(2026, 11, 27, 7, 30, 0), EndDate = new DateTime(2026, 11, 27, 16, 0, 0), EmployeeId = 9 },
+                    new WorkSchedule { StartDate = new DateTime(2026, 11, 27, 9, 0, 0), EndDate = new DateTime(2026, 11, 27, 18, 0, 0), EmployeeId = 10 }
                 };
 
                 await context.WorkSchedules.AddRangeAsync(workschedules);
@@ -81,7 +101,12 @@ namespace TheOffice.Web.Data
                     new Invoice { InvoiceNumber = "INV-2026-002", DeadLine = new DateOnly(2026, 11, 15), DateSent = new DateOnly(2026, 10, 15), TotalAmount = 85000m, IsPaid = true, HourlyRate = 850m, ProjectId = 2, CustomerId = 2 },
                     new Invoice { InvoiceNumber = "INV-2026-003", DeadLine = new DateOnly(2026, 12, 10), DateSent = new DateOnly(2026, 11, 10), TotalAmount = 22500m, IsPaid = false, HourlyRate = 750m, ProjectId = 3, CustomerId = 3 },
                     new Invoice { InvoiceNumber = "INV-2026-004", DeadLine = new DateOnly(2026, 12, 23), DateSent = new DateOnly(2026, 11, 23), TotalAmount = 66500m, IsPaid = false, HourlyRate = 950m, ProjectId = 4, CustomerId = 4 },
-                    new Invoice { InvoiceNumber = "INV-2026-005", DeadLine = new DateOnly(2026, 10, 30), DateSent = new DateOnly(2026, 9, 30), TotalAmount = 32000m, IsPaid = true, HourlyRate = 800m, ProjectId = 5, CustomerId = 5 }
+                    new Invoice { InvoiceNumber = "INV-2026-005", DeadLine = new DateOnly(2026, 10, 30), DateSent = new DateOnly(2026, 9, 30), TotalAmount = 32000m, IsPaid = true, HourlyRate = 800m, ProjectId = 5, CustomerId = 5 },
+                    new Invoice { InvoiceNumber = "INV-2026-006", DeadLine = new DateOnly(2026, 12, 24), DateSent = new DateOnly(2026, 11, 24), TotalAmount = 54000m, IsPaid = false, HourlyRate = 900m, ProjectId = 6, CustomerId = 6 },
+                    new Invoice { InvoiceNumber = "INV-2026-007", DeadLine = new DateOnly(2026, 11, 5), DateSent = new DateOnly(2026, 10, 5), TotalAmount = 34000m, IsPaid = true, HourlyRate = 850m, ProjectId = 7, CustomerId = 7 },
+                    new Invoice { InvoiceNumber = "INV-2026-008", DeadLine = new DateOnly(2026, 12, 26), DateSent = new DateOnly(2026, 11, 26), TotalAmount = 76000m, IsPaid = false, HourlyRate = 950m, ProjectId = 8, CustomerId = 8 },
+                    new Invoice { InvoiceNumber = "INV-2026-009", DeadLine = new DateOnly(2026, 12, 28), DateSent = new DateOnly(2026, 11, 28), TotalAmount = 48000m, IsPaid = false, HourlyRate = 800m, ProjectId = 9, CustomerId = 9 },
+                    new Invoice { InvoiceNumber = "INV-2026-010", DeadLine = new DateOnly(2026, 11, 12), DateSent = new DateOnly(2026, 10, 12), TotalAmount = 63750m, IsPaid = true, HourlyRate = 850m, ProjectId = 10, CustomerId = 10 }
                 };
 
                 await context.Invoices.AddRangeAsync(invoices);
@@ -96,7 +121,12 @@ namespace TheOffice.Web.Data
                     new TimeReport { Description = "Sprint planning and client stakeholder alignment", Hours = 6.5m, Date = new DateOnly(2026, 11, 23), ProjectId = 2, EmployeeId = 2 },
                     new TimeReport { Description = "Designed wireframes for table reservation flow", Hours = 7.5m, Date = new DateOnly(2026, 11, 24), ProjectId = 3, EmployeeId = 3 },
                     new TimeReport { Description = "Reviewed warehouse API billing and cost estimates", Hours = 4.0m, Date = new DateOnly(2026, 11, 24), ProjectId = 4, EmployeeId = 4 },
-                    new TimeReport { Description = "Prepared onboarding guidelines for design team", Hours = 5.0m, Date = new DateOnly(2026, 11, 25), ProjectId = 5, EmployeeId = 5 }
+                    new TimeReport { Description = "Prepared onboarding guidelines for design team", Hours = 5.0m, Date = new DateOnly(2026, 11, 25), ProjectId = 5, EmployeeId = 5 },
+                    new TimeReport { Description = "Built REST API endpoints for real-time GPS vessel tracking", Hours = 7.5m, Date = new DateOnly(2026, 11, 25), ProjectId = 6, EmployeeId = 6 },
+                    new TimeReport { Description = "Coordinated SMS reminder testing with clinic staff", Hours = 6.0m, Date = new DateOnly(2026, 11, 26), ProjectId = 7, EmployeeId = 7 },
+                    new TimeReport { Description = "Implemented client-side encryption for uploaded legal files", Hours = 8.0m, Date = new DateOnly(2026, 11, 26), ProjectId = 8, EmployeeId = 8 },
+                    new TimeReport { Description = "Executed automated regression tests on lab time-logging forms", Hours = 6.5m, Date = new DateOnly(2026, 11, 27), ProjectId = 9, EmployeeId = 9 },
+                    new TimeReport { Description = "Set up CI/CD deployment pipeline and validated legacy CSV import", Hours = 8.0m, Date = new DateOnly(2026, 11, 27), ProjectId = 10, EmployeeId = 10 }
                 };
 
                 await context.TimeReports.AddRangeAsync(timeReports);
@@ -111,7 +141,12 @@ namespace TheOffice.Web.Data
                     new ConferenceRoom { Name = "Innovation Lab" },
                     new ConferenceRoom { Name = "Harbor View" },
                     new ConferenceRoom { Name = "Focus Pod A" },
-                    new ConferenceRoom { Name = "Skyline Lounge" }
+                    new ConferenceRoom { Name = "Skyline Lounge" },
+                    new ConferenceRoom { Name = "Executive Suite" },
+                    new ConferenceRoom { Name = "Brainstorm Studio" },
+                    new ConferenceRoom { Name = "Gothenburg Pier" },
+                    new ConferenceRoom { Name = "Focus Pod B" },
+                    new ConferenceRoom { Name = "The Atrium" }
                 };
 
                 await context.ConferenceRooms.AddRangeAsync(conferenceRooms);
@@ -126,7 +161,12 @@ namespace TheOffice.Web.Data
                     new EmployeeAbsence { Type = "Vacation", StartDate = new DateTime(2026, 12, 21, 8, 0, 0), EndDate = new DateTime(2026, 12, 31, 17, 0, 0), Description = "Christmas and New Year holiday", EmployeeId = 2 },
                     new EmployeeAbsence { Type = "Parental Leave", StartDate = new DateTime(2026, 11, 16, 8, 0, 0), EndDate = new DateTime(2026, 11, 20, 17, 0, 0), Description = "Scheduled parental leave with newborn", EmployeeId = 3 },
                     new EmployeeAbsence { Type = "Care Of Sick Child", StartDate = new DateTime(2026, 11, 26, 13, 0, 0), EndDate = new DateTime(2026, 11, 26, 15, 0, 0), Description = "Pediatrician visit with sick child", EmployeeId = 4 },
-                    new EmployeeAbsence { Type = "Vacation", StartDate = new DateTime(2026, 12, 4, 8, 0, 0), EndDate = new DateTime(2026, 12, 4, 17, 0, 0), Description = "Day off for moving to a new apartment", EmployeeId = 5 }
+                    new EmployeeAbsence { Type = "Vacation", StartDate = new DateTime(2026, 12, 4, 8, 0, 0), EndDate = new DateTime(2026, 12, 4, 17, 0, 0), Description = "Day off for moving to a new apartment", EmployeeId = 5 },
+                    new EmployeeAbsence { Type = "Sick Leave", StartDate = new DateTime(2026, 11, 10, 8, 0, 0), EndDate = new DateTime(2026, 11, 11, 17, 0, 0), Description = "Migraine and fever", EmployeeId = 6 },
+                    new EmployeeAbsence { Type = "Vacation", StartDate = new DateTime(2026, 12, 23, 8, 0, 0), EndDate = new DateTime(2026, 12, 30, 17, 0, 0), Description = "Winter ski trip in Sälen", EmployeeId = 7 },
+                    new EmployeeAbsence { Type = "Care Of Sick Child", StartDate = new DateTime(2026, 11, 18, 8, 0, 0), EndDate = new DateTime(2026, 11, 19, 17, 0, 0), Description = "Preschool closed due to stomach flu outbreak", EmployeeId = 8 },
+                    new EmployeeAbsence { Type = "Parental Leave", StartDate = new DateTime(2026, 12, 7, 8, 0, 0), EndDate = new DateTime(2026, 12, 18, 17, 0, 0), Description = "Two-week scheduled parental leave", EmployeeId = 9 },
+                    new EmployeeAbsence { Type = "Vacation", StartDate = new DateTime(2026, 12, 11, 12, 0, 0), EndDate = new DateTime(2026, 12, 11, 17, 0, 0), Description = "Half-day off for personal errands", EmployeeId = 10 }
                 };
 
                 await context.EmployeeAbsences.AddRangeAsync(employeeAbsences);
@@ -141,7 +181,12 @@ namespace TheOffice.Web.Data
                     new Booking { Description = "Project portal kickoff and sprint demo", StartTime = new DateTime(2026, 11, 23, 13, 0, 0), EndTime = new DateTime(2026, 11, 23, 14, 30, 0), EmployeeId = 2, CustomerId = 2, ConferenceRoomId = 2 },
                     new Booking { Description = "UI/UX wireframe presentation for booking flow", StartTime = new DateTime(2026, 11, 24, 9, 30, 0), EndTime = new DateTime(2026, 11, 24, 11, 0, 0), EmployeeId = 3, CustomerId = 3, ConferenceRoomId = 3 },
                     new Booking { Description = "Q4 budget and inventory sync contract review", StartTime = new DateTime(2026, 11, 24, 14, 0, 0), EndTime = new DateTime(2026, 11, 24, 15, 0, 0), EmployeeId = 4, CustomerId = 4, ConferenceRoomId = 4 },
-                    new Booking { Description = "Brand identity workshop and creative alignment", StartTime = new DateTime(2026, 11, 25, 10, 0, 0), EndTime = new DateTime(2026, 11, 25, 12, 0, 0), EmployeeId = 5, CustomerId = 5, ConferenceRoomId = 5 }
+                    new Booking { Description = "Brand identity workshop and creative alignment", StartTime = new DateTime(2026, 11, 25, 10, 0, 0), EndTime = new DateTime(2026, 11, 25, 12, 0, 0), EmployeeId = 5, CustomerId = 5, ConferenceRoomId = 5 },
+                    new Booking { Description = "Fleet telemetry dashboard technical scoping", StartTime = new DateTime(2026, 11, 25, 13, 30, 0), EndTime = new DateTime(2026, 11, 25, 15, 0, 0), EmployeeId = 6, CustomerId = 6, ConferenceRoomId = 6 },
+                    new Booking { Description = "Dental clinic SMS integration onboarding session", StartTime = new DateTime(2026, 11, 26, 10, 0, 0), EndTime = new DateTime(2026, 11, 26, 11, 30, 0), EmployeeId = 7, CustomerId = 7, ConferenceRoomId = 7 },
+                    new Booking { Description = "Legal document vault security audit and demo", StartTime = new DateTime(2026, 11, 26, 14, 0, 0), EndTime = new DateTime(2026, 11, 26, 15, 30, 0), EmployeeId = 8, CustomerId = 8, ConferenceRoomId = 8 },
+                    new Booking { Description = "BioTech lab portal QA review and sign-off", StartTime = new DateTime(2026, 11, 27, 9, 0, 0), EndTime = new DateTime(2026, 11, 27, 10, 30, 0), EmployeeId = 9, CustomerId = 9, ConferenceRoomId = 9 },
+                    new Booking { Description = "ERP migration go-live readiness meeting", StartTime = new DateTime(2026, 11, 27, 13, 0, 0), EndTime = new DateTime(2026, 11, 27, 14, 30, 0), EmployeeId = 10, CustomerId = 10, ConferenceRoomId = 10 }
                 };
 
                 await context.Bookings.AddRangeAsync(bookings);
