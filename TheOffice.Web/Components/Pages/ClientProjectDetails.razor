@@ -76,26 +76,5 @@
             </div>
             <div class="modal-backdrop fade show"></div>
         }
-
-        @* <h4 class="mb-2">Bookings</h4>
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>Start Time</th>
-                    <th>End Time</th>
-                    <th>Topic</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var booking in conferenceRoom.Bookings.OrderBy(b => b.StartTime))
-                {
-                    <tr>
-                        <td>@booking.StartTime</td>
-                        <td>@booking.EndTime</td>
-                        <td>@booking.Description</td>
-                    </tr>
-                }
-            </tbody>
-        </table> *@
     }
 </div>
