@@ -177,18 +177,18 @@ namespace TheOffice.Infrastructure.Data
             if (!await context.Bookings.AnyAsync())
             {
                 var bookings = new List<Booking>
-                {
-                    new Booking { Description = "Cloud migration architecture review", StartTime = new DateTime(2026, 11, 23, 10, 0, 0), EndTime = new DateTime(2026, 11, 23, 11, 30, 0), EmployeeId = 1, CustomerId = 1, ConferenceRoomId = 1 },
-                    new Booking { Description = "Project portal kickoff and sprint demo", StartTime = new DateTime(2026, 11, 23, 13, 0, 0), EndTime = new DateTime(2026, 11, 23, 14, 30, 0), EmployeeId = 2, CustomerId = 2, ConferenceRoomId = 2 },
-                    new Booking { Description = "UI/UX wireframe presentation for booking flow", StartTime = new DateTime(2026, 11, 24, 9, 30, 0), EndTime = new DateTime(2026, 11, 24, 11, 0, 0), EmployeeId = 3, CustomerId = 3, ConferenceRoomId = 3 },
-                    new Booking { Description = "Q4 budget and inventory sync contract review", StartTime = new DateTime(2026, 11, 24, 14, 0, 0), EndTime = new DateTime(2026, 11, 24, 15, 0, 0), EmployeeId = 4, CustomerId = 4, ConferenceRoomId = 4 },
-                    new Booking { Description = "Brand identity workshop and creative alignment", StartTime = new DateTime(2026, 11, 25, 10, 0, 0), EndTime = new DateTime(2026, 11, 25, 12, 0, 0), EmployeeId = 5, CustomerId = 5, ConferenceRoomId = 5 },
-                    new Booking { Description = "Fleet telemetry dashboard technical scoping", StartTime = new DateTime(2026, 11, 25, 13, 30, 0), EndTime = new DateTime(2026, 11, 25, 15, 0, 0), EmployeeId = 6, CustomerId = 6, ConferenceRoomId = 6 },
-                    new Booking { Description = "Dental clinic SMS integration onboarding session", StartTime = new DateTime(2026, 11, 26, 10, 0, 0), EndTime = new DateTime(2026, 11, 26, 11, 30, 0), EmployeeId = 7, CustomerId = 7, ConferenceRoomId = 7 },
-                    new Booking { Description = "Legal document vault security audit and demo", StartTime = new DateTime(2026, 11, 26, 14, 0, 0), EndTime = new DateTime(2026, 11, 26, 15, 30, 0), EmployeeId = 8, CustomerId = 8, ConferenceRoomId = 8 },
-                    new Booking { Description = "BioTech lab portal QA review and sign-off", StartTime = new DateTime(2026, 11, 27, 9, 0, 0), EndTime = new DateTime(2026, 11, 27, 10, 30, 0), EmployeeId = 9, CustomerId = 9, ConferenceRoomId = 9 },
-                    new Booking { Description = "ERP migration go-live readiness meeting", StartTime = new DateTime(2026, 11, 27, 13, 0, 0), EndTime = new DateTime(2026, 11, 27, 14, 30, 0), EmployeeId = 10, CustomerId = 10, ConferenceRoomId = 10 }
-                };
+{
+                    new Booking { Description = "Cloud migration architecture review", StartTime = new DateTime(2026, 12, 1, 10, 0, 0), EndTime = new DateTime(2026, 12, 1, 11, 30, 0), EmployeeId = 1, CustomerId = 1, ConferenceRoomId = 1 },
+                    new Booking { Description = "Project portal kickoff and sprint demo", StartTime = new DateTime(2026, 12, 1, 13, 0, 0), EndTime = new DateTime(2026, 12, 1, 14, 30, 0), EmployeeId = 2, CustomerId = 2, ConferenceRoomId = 2 },
+                    new Booking { Description = "UI/UX wireframe presentation for booking flow", StartTime = new DateTime(2026, 12, 2, 9, 30, 0), EndTime = new DateTime(2026, 12, 2, 11, 0, 0), EmployeeId = 3, CustomerId = 3, ConferenceRoomId = 3 },
+                    new Booking { Description = "Q4 budget and inventory sync contract review", StartTime = new DateTime(2026, 12, 2, 14, 0, 0), EndTime = new DateTime(2026, 12, 2, 15, 0, 0), EmployeeId = 4, CustomerId = 4, ConferenceRoomId = 4 },
+                    new Booking { Description = "Brand identity workshop and creative alignment", StartTime = new DateTime(2026, 12, 3, 10, 0, 0), EndTime = new DateTime(2026, 12, 3, 12, 0, 0), EmployeeId = 5, CustomerId = 5, ConferenceRoomId = 5 },
+                    new Booking { Description = "Fleet telemetry dashboard technical scoping", StartTime = new DateTime(2026, 12, 3, 13, 30, 0), EndTime = new DateTime(2026, 12, 3, 15, 0, 0), EmployeeId = 6, CustomerId = 6, ConferenceRoomId = 6 },
+                    new Booking { Description = "Dental clinic SMS integration onboarding session", StartTime = new DateTime(2026, 12, 4, 10, 0, 0), EndTime = new DateTime(2026, 12, 4, 11, 30, 0), EmployeeId = 7, CustomerId = 7, ConferenceRoomId = 7 },
+                    new Booking { Description = "Legal document vault security audit and demo", StartTime = new DateTime(2026, 12, 4, 14, 0, 0), EndTime = new DateTime(2026, 12, 4, 15, 30, 0), EmployeeId = 8, CustomerId = 8, ConferenceRoomId = 8 },
+                    new Booking { Description = "BioTech lab portal QA review and sign-off", StartTime = new DateTime(2026, 12, 7, 9, 0, 0), EndTime = new DateTime(2026, 12, 7, 10, 30, 0), EmployeeId = 9, CustomerId = 9, ConferenceRoomId = 9 },
+                    new Booking { Description = "ERP migration go-live readiness meeting", StartTime = new DateTime(2026, 12, 7, 13, 0, 0), EndTime = new DateTime(2026, 12, 7, 14, 30, 0), EmployeeId = 10, CustomerId = 10, ConferenceRoomId = 10 }
+};
 
                 await context.Bookings.AddRangeAsync(bookings);
                 await context.SaveChangesAsync();
