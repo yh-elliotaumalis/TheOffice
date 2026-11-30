@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
-using TheOffice.Web.Data;
+using TheOffice.Infrastructure.Data;
 
 namespace TheOffice.Web.Components.Account
 {

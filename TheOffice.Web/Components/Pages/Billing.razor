@@ -2,11 +2,15 @@
  
 @using System.Globalization
 @using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Identity
 @using TheOffice.Application.Interfaces.Services
 @using TheOffice.Domain.Entities
- 
+@using TheOffice.Infrastructure.Data
+
 @inject IInvoiceService InvoiceService
- 
+@inject UserManager<ApplicationUser> _userManager
+@inject AuthenticationStateProvider authenticationStateProvider
+
 @attribute [Authorize(Roles = "Admin,Employee,Customer")]
  
 <PageTitle>Invoices</PageTitle>
@@ -180,7 +184,24 @@ else
     {
         try
         {
-            invoices = (await InvoiceService.GetAllAsync()).ToList();
+            var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
+            var authUser = authState.User;
+            var user = await _userManager.GetUserAsync(authState.User);
+            var currentCustomerId = user?.CustomerId;
+
+            if (authUser.IsInRole("Admin") || authUser.IsInRole("Employee"))
+            {
+                invoices = (await InvoiceService.GetAllAsync()).ToList();
+            }
+            else if (currentCustomerId is not null)
+            {
+                invoices = (await InvoiceService.GetByCustomerIdAsync(currentCustomerId.Value)).ToList();
+            }
+            else
+            {
+                errorMessage = "You do not have permission to view invoices.";
+                return;
+            }
  
             ApplyFilters();
         }

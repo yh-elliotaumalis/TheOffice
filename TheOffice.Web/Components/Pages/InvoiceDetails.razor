@@ -2,11 +2,15 @@
  
 @using System.Globalization
 @using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Identity
 @using TheOffice.Application.Interfaces.Services
 @using TheOffice.Domain.Entities
- 
+@using TheOffice.Infrastructure.Data
+
 @inject IInvoiceService InvoiceService
 @inject IConfiguration Configuration
+@inject UserManager<ApplicationUser> _userManager
+@inject AuthenticationStateProvider authenticationStateProvider
  
 @attribute [Authorize(Roles = "Admin,Employee,Customer")]
  
@@ -146,7 +150,31 @@
  
         try
         {
-            invoice = await InvoiceService.GetByIdAsync(Id);
+            var authState = await authenticationStateProvider.GetAuthenticationStateAsync();
+            var authUser = authState.User;
+            var user = await _userManager.GetUserAsync(authState.User);
+            var currentCustomerId = user?.CustomerId;
+            
+            var requestedInvoice = await InvoiceService.GetByIdAsync(Id);
+            if (requestedInvoice == null)
+            {
+                errorMessage = "Invoice not found.";
+                return;
+            }
+
+            if (authUser.IsInRole("Admin") || authUser.IsInRole("Employee"))
+            {
+                invoice = requestedInvoice;
+            }
+            else if (currentCustomerId is not null && requestedInvoice.CustomerId == currentCustomerId)
+            {
+                invoice = requestedInvoice;
+            }
+            else
+            {
+                errorMessage = "You do not have permission to view this invoice.";
+                return;
+            }
         }
         catch (Exception)
         {

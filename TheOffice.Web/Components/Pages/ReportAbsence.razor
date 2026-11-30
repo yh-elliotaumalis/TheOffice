@@ -2,14 +2,13 @@
 @attribute [Authorize(Roles = "Admin,Employee")]
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Identity
-@using TheOffice.Application.Interfaces.Repositories
+@using TheOffice.Application.Interfaces.Services
 @using TheOffice.Domain.Entities
-@using TheOffice.Web.Data
-@inject IEmployeeAbsenceRepository EmployeeAbsenceRepo
-@inject IEmployeeRepository EmployeeRepo
+@using TheOffice.Infrastructure.Data
+@inject IEmployeeService employeeService
+@inject IEmployeeAbsenceService employeeAbsenceService
 @inject NavigationManager Navigation
 @inject AuthenticationStateProvider AuthStateProvider
-@inject ApplicationDbContext Context
 @inject UserManager<ApplicationUser> _userManager
 @rendermode InteractiveServer
 
@@ -79,13 +78,13 @@
             return;
         }
 
-        var employee = await EmployeeRepo.GetByIdAsync(currentEmployeeId.Value);
+        var employee = await employeeService.GetByIdAsync(currentEmployeeId.Value);
 
         if (employee != null)
         {
             newAbsence.EmployeeId = employee.Id;
 
-            await EmployeeAbsenceRepo.AddAsync(newAbsence);
+            await employeeAbsenceService.AddAsync(newAbsence);
 
             Navigation.NavigateTo("/employee-schedule");
         }

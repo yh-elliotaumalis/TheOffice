@@ -4,13 +4,13 @@
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Components.Authorization
 @using Microsoft.AspNetCore.Identity
-@using TheOffice.Application.Interfaces.Repositories
+@using TheOffice.Application.Interfaces.Services
 @using TheOffice.Domain.Entities
-@using TheOffice.Web.Data
+@using TheOffice.Infrastructure.Data
 @inject AuthenticationStateProvider AuthStateProvider
 @rendermode InteractiveServer
-@inject IEmployeeAbsenceRepository AbsenceRepo
-@inject IEmployeeRepository EmployeeRepo
+@inject IEmployeeService employeeService
+@inject IEmployeeAbsenceService employeeAbsenceService
 @inject UserManager<ApplicationUser> _userManager
 
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -92,13 +92,13 @@
             return;
         }
 
-        var employee = await EmployeeRepo.GetByIdAsync(currentEmployeeId.Value);
+        var employee = await employeeService.GetByIdAsync(currentEmployeeId.Value);
 
         if (employee is not null)
         {
             employeeName = employee.FullName;
 
-            absences = (await AbsenceRepo.GetAllAsync())
+            absences = (await employeeAbsenceService.GetAllAsync())
                 .Where(a => a.EmployeeId == employee.Id)
                 .ToList();
         }

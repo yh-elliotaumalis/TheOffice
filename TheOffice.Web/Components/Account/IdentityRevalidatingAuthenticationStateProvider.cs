@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Components.Server;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using System.Security.Claims;
-using TheOffice.Web.Data;
+using TheOffice.Infrastructure.Data;
 
 namespace TheOffice.Web.Components.Account
 {
