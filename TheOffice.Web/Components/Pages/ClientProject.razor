@@ -49,7 +49,14 @@
                         </td>
 
                         <td>@(customers.FirstOrDefault(c => c.Id == project.CustomerId)?.Name ?? "Unknown")</td>
-                        <td><span class="badge bg-success">Active</span></td>
+                        @if (project.IsCompleted)
+                        {
+                            <td><span class="badge bg-secondary">Completed</span></td>
+                        }
+                        else
+                        {
+                            <td><span class="badge bg-success">Active</span></td>
+                        }
                     </tr>
                 }
             </tbody>
