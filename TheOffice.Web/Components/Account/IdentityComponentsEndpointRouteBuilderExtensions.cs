@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Primitives;
 using System.Security.Claims;
 using System.Text.Json;
+using TheOffice.Infrastructure.Data;
 using TheOffice.Web.Components.Account.Pages;
 using TheOffice.Web.Components.Account.Pages.Manage;
-using TheOffice.Web.Data;
 
 namespace Microsoft.AspNetCore.Routing
 {

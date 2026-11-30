@@ -3,8 +3,7 @@
 @using Microsoft.AspNetCore.Authorization
 @using TheOffice.Application.Interfaces.Services
 @using TheOffice.Domain.Entities
-@using TheOffice.Web.Data
-@inject ApplicationDbContext Dbcontext
+@using TheOffice.Infrastructure.Data
 @inject IEmployeeService EmployeeService
 
 
@@ -52,8 +51,6 @@ else
 }
 
 @code {
-
-    public ApplicationDbContext context { get; set; } = default!;
 
     private string searchTerm { get; set; } = string.Empty;
     private IEnumerable<Employee> employees = new List<Employee>();

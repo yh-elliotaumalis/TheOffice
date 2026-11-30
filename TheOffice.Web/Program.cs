@@ -3,11 +3,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using TheOffice.Application.Interfaces.Repositories;
 using TheOffice.Application.Interfaces.Services;
+using TheOffice.Infrastructure.Data;
+using TheOffice.Infrastructure.Repositories;
 using TheOffice.Web.Components;
 using TheOffice.Web.Components.Account;
-using TheOffice.Web.Data;
-using TheOffice.Web.Repositories;
-using TheOffice.Web.Services;
+using TheOffice.Application.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 

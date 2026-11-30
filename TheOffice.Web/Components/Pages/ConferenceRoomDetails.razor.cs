@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
 using TheOffice.Application.Interfaces.Services;
 using TheOffice.Domain.Entities;
-using TheOffice.Web.Data;
+using TheOffice.Infrastructure.Data;
 
 namespace TheOffice.Web.Components.Pages;
 

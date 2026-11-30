@@ -10,6 +10,7 @@ namespace TheOffice.Application.Interfaces.Services
         Task<IEnumerable<Invoice>> GetAllAsync();
 
         Task<Invoice?> GetByIdAsync(int id);
+        Task<IEnumerable<Invoice>> GetByCustomerIdAsync(int customerId);
 
         Task<decimal> GetReportedHoursAsync(int projectId);
 
