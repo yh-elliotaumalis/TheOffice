@@ -97,17 +97,17 @@ namespace TheOffice.Infrastructure.Data
             if (!await context.Invoices.AnyAsync())
             {
                 var invoices = new List<Invoice>
-                {
-                    new Invoice { InvoiceNumber = "INV-2026-001", DeadLine = new DateOnly(2026, 12, 1), DateSent = new DateOnly(2026, 11, 20), TotalAmount = 45000m, IsPaid = false, HourlyRate = 900m, ProjectId = 1, CustomerId = 1 },
-                    new Invoice { InvoiceNumber = "INV-2026-002", DeadLine = new DateOnly(2026, 12, 2), DateSent = new DateOnly(2026, 10, 15), TotalAmount = 85000m, IsPaid = true, HourlyRate = 850m, ProjectId = 2, CustomerId = 2 },
-                    new Invoice { InvoiceNumber = "INV-2026-003", DeadLine = new DateOnly(2026, 12, 3), DateSent = new DateOnly(2026, 11, 10), TotalAmount = 22500m, IsPaid = false, HourlyRate = 750m, ProjectId = 3, CustomerId = 3 },
-                    new Invoice { InvoiceNumber = "INV-2026-004", DeadLine = new DateOnly(2026, 12, 4), DateSent = new DateOnly(2026, 11, 23), TotalAmount = 66500m, IsPaid = false, HourlyRate = 950m, ProjectId = 4, CustomerId = 4 },
-                    new Invoice { InvoiceNumber = "INV-2026-005", DeadLine = new DateOnly(2026, 12, 5), DateSent = new DateOnly(2026, 9, 30), TotalAmount = 32000m, IsPaid = true, HourlyRate = 800m, ProjectId = 5, CustomerId = 5 },
-                    new Invoice { InvoiceNumber = "INV-2026-006", DeadLine = new DateOnly(2026, 12, 6), DateSent = new DateOnly(2026, 11, 24), TotalAmount = 54000m, IsPaid = false, HourlyRate = 900m, ProjectId = 6, CustomerId = 6 },
-                    new Invoice { InvoiceNumber = "INV-2026-007", DeadLine = new DateOnly(2026, 12, 7),DateSent = new DateOnly(2026, 10, 5), TotalAmount = 34000m, IsPaid = true, HourlyRate = 850m, ProjectId = 7, CustomerId = 7 },
-                    new Invoice { InvoiceNumber = "INV-2026-008", DeadLine = new DateOnly(2026, 12, 8), DateSent = new DateOnly(2026, 11, 26), TotalAmount = 76000m, IsPaid = false, HourlyRate = 950m, ProjectId = 8, CustomerId = 8 },
-                    new Invoice { InvoiceNumber = "INV-2026-009", DeadLine = new DateOnly(2026, 12, 9), DateSent = new DateOnly(2026, 11, 28), TotalAmount = 48000m, IsPaid = false, HourlyRate = 800m, ProjectId = 9, CustomerId = 9 },
-                    new Invoice { InvoiceNumber = "INV-2026-010", DeadLine = new DateOnly(2026, 12, 10), DateSent = new DateOnly(2026, 10, 12), TotalAmount = 63750m, IsPaid = true, HourlyRate = 850m, ProjectId = 10, CustomerId = 10 }
+{
+                    new Invoice { InvoiceNumber = "INV-2026-001", DeadLine = new DateOnly(2026, 12, 31), DateSent = new DateOnly(2026, 12, 1), TotalAmount = 45000m, IsPaid = false, HourlyRate = 900m, ProjectId = 1, CustomerId = 1 },
+                    new Invoice { InvoiceNumber = "INV-2026-002", DeadLine = new DateOnly(2027, 1, 1), DateSent = new DateOnly(2026, 12, 2), TotalAmount = 85000m, IsPaid = true, HourlyRate = 850m, ProjectId = 2, CustomerId = 2 },
+                    new Invoice { InvoiceNumber = "INV-2026-003", DeadLine = new DateOnly(2027, 1, 2), DateSent = new DateOnly(2026, 12, 3), TotalAmount = 22500m, IsPaid = false, HourlyRate = 750m, ProjectId = 3, CustomerId = 3 },
+                    new Invoice { InvoiceNumber = "INV-2026-004", DeadLine = new DateOnly(2027, 1, 3), DateSent = new DateOnly(2026, 12, 4), TotalAmount = 66500m, IsPaid = false, HourlyRate = 950m, ProjectId = 4, CustomerId = 4 },
+                    new Invoice { InvoiceNumber = "INV-2026-005", DeadLine = new DateOnly(2027, 1, 4), DateSent = new DateOnly(2026, 12, 5), TotalAmount = 32000m, IsPaid = true, HourlyRate = 800m, ProjectId = 5, CustomerId = 5 },
+                    new Invoice { InvoiceNumber = "INV-2026-006", DeadLine = new DateOnly(2027, 1, 5), DateSent = new DateOnly(2026, 12, 6), TotalAmount = 54000m, IsPaid = false, HourlyRate = 900m, ProjectId = 6, CustomerId = 6 },
+                    new Invoice { InvoiceNumber = "INV-2026-007", DeadLine = new DateOnly(2027, 1, 6), DateSent = new DateOnly(2026, 12, 7), TotalAmount = 34000m, IsPaid = true, HourlyRate = 850m, ProjectId = 7, CustomerId = 7 },
+                    new Invoice { InvoiceNumber = "INV-2026-008", DeadLine = new DateOnly(2027, 1, 7), DateSent = new DateOnly(2026, 12, 8), TotalAmount = 76000m, IsPaid = false, HourlyRate = 950m, ProjectId = 8, CustomerId = 8 },
+                    new Invoice { InvoiceNumber = "INV-2026-009", DeadLine = new DateOnly(2027, 1, 8), DateSent = new DateOnly(2026, 12, 9), TotalAmount = 48000m, IsPaid = false, HourlyRate = 800m, ProjectId = 9, CustomerId = 9 },
+                    new Invoice { InvoiceNumber = "INV-2026-010", DeadLine = new DateOnly(2027, 1, 9), DateSent = new DateOnly(2026, 12, 10), TotalAmount = 63750m, IsPaid = true, HourlyRate = 850m, ProjectId = 10, CustomerId = 10 }
                 };
 
                 await context.Invoices.AddRangeAsync(invoices);
