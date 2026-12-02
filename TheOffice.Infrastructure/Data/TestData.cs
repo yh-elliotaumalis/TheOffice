@@ -58,16 +58,16 @@ namespace TheOffice.Infrastructure.Data
             {
                 var projects = new List<Project>
                 {
-                    new Project { Name = "Cloud Migration & Security Upgrade", IsCompleted = false, CustomerId = 1 },
-                    new Project { Name = "New Project Management Portal", IsCompleted = true, CustomerId = 2 },
-                    new Project { Name = "Website & Table Booking System", IsCompleted = false, CustomerId = 3 },
-                    new Project { Name = "Automated Inventory Sync", IsCompleted = false, CustomerId = 4 },
-                    new Project { Name = "Brand Identity & Design System", IsCompleted = true, CustomerId = 5 },
-                    new Project { Name = "Fleet Telemetry & Route Dashboard", IsCompleted = false, CustomerId = 6 },
-                    new Project { Name = "Patient Booking & Reminder Integration", IsCompleted = true, CustomerId = 7 },
-                    new Project { Name = "Encrypted Document Vault", IsCompleted = false, CustomerId = 8 },
-                    new Project { Name = "Custom Time-Reporting & Lab Portal", IsCompleted = false, CustomerId = 9 },
-                    new Project { Name = "ERP & Legacy Data Migration", IsCompleted = true, CustomerId = 10 }
+                    new Project { Name = "Cloud Migration & Security Upgrade", Description = "Migrating cloud infrastructure and upgrading security protocols.", IsCompleted = false, CustomerId = 1 },
+                    new Project { Name = "New Project Management Portal", Description = "Developing a new portal for managing projects efficiently.", IsCompleted = true, CustomerId = 2 },
+                    new Project { Name = "Website & Table Booking System", Description = "Creating a website with an integrated table booking system.", IsCompleted = false, CustomerId = 3 },
+                    new Project { Name = "Automated Inventory Sync", Description = "Implementing automated synchronization for inventory management.", IsCompleted = false, CustomerId = 4 },
+                    new Project { Name = "Brand Identity & Design System", Description = "Designing a new brand identity and comprehensive design system.", IsCompleted = true, CustomerId = 5 },
+                    new Project { Name = "Fleet Telemetry & Route Dashboard", Description = "Developing a dashboard for fleet telemetry and route optimization.", IsCompleted = false, CustomerId = 6 },
+                    new Project { Name = "Patient Booking & Reminder Integration", Description = "Integrating patient booking and reminder systems for improved healthcare management.", IsCompleted = true, CustomerId = 7 },
+                    new Project { Name = "Encrypted Document Vault", Description = "Creating a secure vault for storing and managing encrypted documents.", IsCompleted = false, CustomerId = 8 },
+                    new Project { Name = "Custom Time-Reporting & Lab Portal", Description = "Developing a custom time-reporting system and lab portal for efficient operations.", IsCompleted = false, CustomerId = 9 },
+                    new Project { Name = "ERP & Legacy Data Migration", Description = "Migrating legacy data to a new ERP system for improved business processes.", IsCompleted = true, CustomerId = 10 }
                 };
 
                 await context.Projects.AddRangeAsync(projects);

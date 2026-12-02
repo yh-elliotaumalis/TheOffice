@@ -12,28 +12,29 @@ public partial class Bookings
     [CascadingParameter]
     private Task<AuthenticationState> authenticationState { get; set; } = default!;
     private readonly IBookingService _bookingService;
-    private readonly IConferenceRoomService _conferenceRoomService;
-    private readonly ICustomerService _customerService;
     private readonly UserManager<ApplicationUser> _userManager;
     private List<Booking>? MyBookings;
 
     private int? currentEmployeeId;
     private int? currentCustomerId;
-    public Bookings(IBookingService bookingService, IConferenceRoomService conferenceRoomService, ICustomerService customerService, UserManager<ApplicationUser> userManager)
+    public Bookings(IBookingService bookingService, UserManager<ApplicationUser> userManager)
     {
         _bookingService = bookingService;
-        _conferenceRoomService = conferenceRoomService;
-        _customerService = customerService;
         _userManager = userManager;
     }
 
     protected override async Task OnInitializedAsync()
     {
-        var user = await _userManager.GetUserAsync((await authenticationState).User);
+        var authUser = (await authenticationState).User;
+        var user = await _userManager.GetUserAsync(authUser);
         currentEmployeeId = user?.EmployeeId;
         currentCustomerId = user?.CustomerId;
 
-        if (currentEmployeeId is not null)
+        if (authUser.IsInRole("Admin"))
+        {
+            MyBookings = (await _bookingService.GetAllAsync()).ToList();
+        }
+        else if (currentEmployeeId is not null)
         {
             MyBookings = (await _bookingService.GetByEmployeeIdAsync(currentEmployeeId.Value)).ToList();
         }
