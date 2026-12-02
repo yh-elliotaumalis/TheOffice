@@ -45,17 +45,16 @@ else
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col">Customer number</th>
                     <th scope="col">Name</th>
                     <th scope="col">Phone number</th>
                     <th scope="col">Email</th>
+                    <th scope="col">Address</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach (var customer in filteredCustomers)
                 {
                     <tr>
-                        <td>@customer.Id</td>
                         <td>
                             <a href="@($"customers/{customer.Id}")">
                                 @customer.Name
@@ -63,6 +62,7 @@ else
                         </td>
                         <td>@customer.PhoneNumber</td>
                         <td>@customer.Email</td>
+                        <td>@customer.Address</td>
                     </tr>
                 }
             </tbody>
