@@ -48,6 +48,7 @@ public partial class ClientProjectDetails
         isEditing = !isEditing;
         editError = null;
         editProject.Name = project?.Name ?? "";
+        editProject.Description = project?.Description ?? "";
     }
 
     public async Task OpenDeleteConfirmation()
