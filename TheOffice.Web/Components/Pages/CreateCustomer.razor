@@ -65,6 +65,17 @@
                            class="text-danger" />
     </div>
  
+    <div class="mb-3">
+        <label for="customer-notes">
+            Notes about the customer's needs
+        </label>
+ 
+        <InputTextArea id="customer-notes"
+                       class="form-control"
+                       rows="4"
+                       @bind-Value="input.Notes" />
+    </div>
+ 
     <button type="submit"
             class="btn btn-primary"
             disabled="@isSaving">
@@ -92,7 +103,8 @@
                 Name = input.Name.Trim(),
                 Address = input.Address.Trim(),
                 PhoneNumber = input.PhoneNumber.Trim(),
-                Email = input.Email.Trim()
+                Email = input.Email.Trim(),
+                Notes = input.Notes?.Trim() ?? ""
             };
  
             await CustomerService.AddAsync(customer);
@@ -120,5 +132,7 @@
         [Required(ErrorMessage = "Enter the customer's email address.")]
         [EmailAddress(ErrorMessage = "Enter a valid email address.")]
         public string Email { get; set; } = "";
+ 
+        public string Notes { get; set; } = "";
     }
 }

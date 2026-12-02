@@ -1,4 +1,4 @@
-﻿
+﻿using System.Threading;
 using TheOffice.Application.Interfaces.Repositories;
 using TheOffice.Application.Interfaces.Services;
 using TheOffice.Domain.Entities;
@@ -10,20 +10,21 @@ namespace TheOffice.Application.Services
         IProjectRepository projectRepository)
         : IInvoiceService
     {
+        private static readonly SemaphoreSlim invoiceNumberLock =
+            new SemaphoreSlim(1, 1);
+
         public async Task<IEnumerable<Invoice>> GetAllAsync()
         {
-            
-                return await invoiceRepository.GetAllAsync();
+            return await invoiceRepository.GetAllAsync();
         }
 
         public async Task<Invoice?> GetByIdAsync(int id)
         {
-            var invoice = await invoiceRepository.GetByIdAsync(id);
-
-            return invoice;
+            return await invoiceRepository.GetByIdAsync(id);
         }
 
-        public async Task<IEnumerable<Invoice>> GetByCustomerIdAsync(int customerId)
+        public async Task<IEnumerable<Invoice>> GetByCustomerIdAsync(
+            int customerId)
         {
             return await invoiceRepository.GetByCustomerIdAsync(customerId);
         }
@@ -102,12 +103,44 @@ namespace TheOffice.Application.Services
                     "Fakturabeloppet måste vara över 0.");
             }
 
-            invoice.InvoiceNumber =
-                "INV-" + Guid.NewGuid().ToString("N").ToUpper();
+            await invoiceNumberLock.WaitAsync();
 
-            invoice.IsPaid = false;
+            try
+            {
+                var prefix = $"INV-{invoice.DateSent.Year}-";
+                int nextNumber = 1;
 
-            return await invoiceRepository.AddAsync(invoice);
+                var invoices = await invoiceRepository.GetAllAsync();
+
+                foreach (var existingInvoice in invoices)
+                {
+                    if (!existingInvoice.InvoiceNumber.StartsWith(
+                        prefix, StringComparison.Ordinal))
+                    {
+                        continue;
+                    }
+
+                    var numberText = existingInvoice.InvoiceNumber
+                        .Substring(prefix.Length);
+
+                    if (int.TryParse(numberText, out int number) &&
+                        number >= nextNumber)
+                    {
+                        nextNumber = number + 1;
+                    }
+                }
+
+                invoice.InvoiceNumber =
+                    prefix + nextNumber.ToString("D3");
+
+                invoice.IsPaid = false;
+
+                return await invoiceRepository.AddAsync(invoice);
+            }
+            finally
+            {
+                invoiceNumberLock.Release();
+            }
         }
 
         public async Task UpdateAsync(Invoice invoice)
