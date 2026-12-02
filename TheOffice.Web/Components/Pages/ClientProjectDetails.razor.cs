@@ -10,6 +10,8 @@ public class EditProjectModel
 {
     [Required, MinLength(3), MaxLength(255)]
     public string Name { get; set; } = "";
+    [Required, MinLength(3), MaxLength(1000)]
+    public string Description { get; set; } = "";
 }
 
 public partial class ClientProjectDetails
@@ -107,6 +109,9 @@ public partial class ClientProjectDetails
         }
         var projectName = editProject.Name.Trim();
         project.Name = projectName;
+
+        var projectDescription = editProject.Description.Trim();
+        project.Description = projectDescription;
         try
         {
             await _projectService.UpdateAsync(project);

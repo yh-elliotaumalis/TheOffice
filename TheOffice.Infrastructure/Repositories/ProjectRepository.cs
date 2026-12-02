@@ -15,6 +15,7 @@ namespace TheOffice.Infrastructure.Repositories
         public async Task<Project?> GetByIdAsync(int id)
         {
             return await context.Projects
+                .Include(p => p.Invoices)
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
         public async Task<Project> AddAsync(Project project)

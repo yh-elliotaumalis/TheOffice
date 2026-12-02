@@ -53,10 +53,14 @@
             </Authorized>
         </AuthorizeView>
 
-        <NavLink class="nav-link fs-6 fw-semibold py-2 px-3 text-nowrap text-white"
-                 href="billing-page">
-            Billing
-        </NavLink>
+        <AuthorizeView Roles="Admin,Employee,Customer">
+            <Authorized>
+                <NavLink class="nav-link fs-6 fw-semibold py-2 px-3 text-nowrap text-white"
+                         href="billing-page">
+                    Billing
+                </NavLink>
+            </Authorized>
+        </AuthorizeView>
 
         <NavLink class="nav-link fs-6 fw-semibold py-2 px-3 text-nowrap text-white"
                  href="contact">
