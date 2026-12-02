@@ -35,9 +35,7 @@
                 @foreach (var booking in MyBookings)
                 {
                     <tr>
-                        <td>
-                            <a href="/conference-room/@booking.ConferenceRoomId">@booking.ConferenceRoom.Name</a>
-                        </td>
+                        <td>@booking.ConferenceRoom.Name</td>
                         <td>@booking.StartTime</td>
                         <td>@booking.EndTime</td>
                         <td>@booking.Employee.FullName</td>
